@@ -49,6 +49,35 @@ class Project:
     def get_tasks(self):
         return Task.get_by_project_id(self.id)
 
+    
+        #into a dict, ready to be saved in the json file
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "title": self.title,
+            "description": self.description,
+            "due_date": self.due_date,
+            "user_id": self.user_id
+        }
+    @classmethod
+    def from_dict(cls, data):
+        #pulls saved values from data
+        title = data["title"]
+        description = data["description"]
+        due_date = data["due_date"]
+        user_id = data["user_id"]
+
+        #recreation of a new project object
+        project = cls(title, description, due_date, user_id)
+
+        #restore the saved id so new projects don't reuse it
+        project.id = data["id"]
+        cls._id_counter = max(cls._id_counter, project.id + 1)
+        return project
+         
+
+
+
     def __repr__(self):
         return (
             f"Project(id={self.id}, title='{self.title}', "

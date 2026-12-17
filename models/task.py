@@ -50,6 +50,28 @@ class Task:
     def get_by_project_id(cls, project_id):
         return [task for task in cls.all_tasks if task.project_id == project_id]
 
+ #into a dict, ready to be saved in the json file
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "title": self.title,
+            "project_id": self.project_id,
+            "status": self.status,
+            "assigned_to": self.assigned_to
+        }
+
+    @classmethod
+    def from_dict(cls, data):
+        #recreation of a task object from saved values
+        task = cls(data["title"], data["project_id"],
+                   data["status"], data["assigned_to"])
+
+        #restore the saved id
+        task.id = data["id"]
+        cls._id_counter = max(cls._id_counter, task.id + 1)
+        return task
+    
+
     def __repr__(self):
         assigned = self.assigned_to if self.assigned_to else "Unassigned"
         return (
