@@ -57,5 +57,21 @@ class User:
     def get_projects(self):
          return Project.get_by_user_id(self.id)
 
+    #users to a dictionary
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "name": self.name,
+            "email": self.email
+        }
+
+    @classmethod
+    def from_dict(cls, data):
+        user = cls(data["name"], data["email"])
+        user.id = data["id"]
+        cls._id_counter = max(cls._id_counter, user.id + 1)
+        return user
+
+
     def __repr__(self):
         return f"User(id={self.id}, name='{self.name}', email='{self.email}')"
