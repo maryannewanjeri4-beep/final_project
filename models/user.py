@@ -72,6 +72,14 @@ class User:
         cls._id_counter = max(cls._id_counter, user.id + 1)
         return user
 
+    @classmethod
+    def find_by_id(cls, user_id):
+        """Return the user with this ID, or None."""
+        for user in cls.all_users:
+            if user.id == user_id:
+                return user
+        return None
+
 
     def __repr__(self):
         return f"User(id={self.id}, name='{self.name}', email='{self.email}')"

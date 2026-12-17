@@ -70,7 +70,15 @@ class Task:
         task.id = data["id"]
         cls._id_counter = max(cls._id_counter, task.id + 1)
         return task
+
     
+    @classmethod
+    def find_by_id(cls, task_id):
+        
+        for task in cls.all_tasks:
+            if task.id == task_id:
+                return task
+        return None
 
     def __repr__(self):
         assigned = self.assigned_to if self.assigned_to else "Unassigned"

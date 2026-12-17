@@ -48,7 +48,7 @@ def add_project(args):
     user = find_or_fail(User, args.user_id)
 
     project = Project(args.title, args.description, args.due_date, user_id=user.id)
-    user.add_project(project)
+
     save_data()
     console.print(f"[green]Added project '{project.title}' (ID: {project.id}) to {user.name}.[/green]")
 
@@ -67,15 +67,12 @@ def delete_project(args):
     # deletes a project and all tasks inside it
     project = find_or_fail(Project, args.project_id)
 
-    owner = User.find_by_id(project.user_id)
-    if owner and project in owner.projects:
-        owner.projects.remove(project)
-
     Task.all_tasks = [t for t in Task.all_tasks if t.project_id != project.id]
     Project.all_projects.remove(project)
 
     save_data()
-    console.print(f"[lilac]Deleted project '{project.title}' and all its tasks.[/green]")
+    console.print(f"[green]Deleted project '{project.title}' and all its tasks.[/green]")
+
 
 
 def edit_project(args):
@@ -93,27 +90,21 @@ def edit_project(args):
     console.print(f"[green]Updated project '{project.title}'.[/green]")
 
 def move_project(args):
+    # gives a project to another user
     project = find_or_fail(Project, args.project_id)
     new_owner = find_or_fail(User, args.new_user_id)
 
-    old_owner = User.find_by_id(project.user_id)
-    if old_owner and project in old_owner.projects:
-        old_owner.projects.remove(project)
-
     project.user_id = new_owner.id
-    new_owner.add_project(project)
 
     save_data()
     console.print(f"[green]Moved '{project.title}' to {new_owner.name}.[/green]")
-
-
     #TASK COMMANDS
 def add_task(args):
     # links a new task to an existing project
     project = find_or_fail(Project, args.project_id)
 
     task = Task(args.title, project_id=project.id, assigned_to=args.assigned_to)
-    project.add_task(task)
+    
     save_data()
     console.print(f"[green]Added task '{task.title}' (ID: {task.id}) to '{project.title}'.[/green]")
 
