@@ -1,0 +1,61 @@
+from models.project import Project
+
+class User:
+    # we need a class variable to list all users in order to get an output
+    all_users = []
+    _id_counter = 1
+
+    def __init__(self, name, email=None):
+        self.name = name
+        self.id = User._id_counter
+        self.projects = []
+        # Reference I got from Class Song
+
+        if email:
+            self.email = email
+        else:
+            self.email = self.generate_email()
+
+        User.all_users.append(self)
+        User._id_counter += 1
+
+    # Name Guard
+    @property
+    def name(self):
+        return self._name
+
+    @name.setter
+    def name(self, name):
+        if not isinstance(name, str) or len(name.strip()) == 0:
+            raise ValueError("Name must be a string")
+        self._name = name.strip()
+
+    # Email Guard
+    @property
+    def email(self):
+        return self._email
+
+    @email.setter
+    def email(self, value):
+        if not isinstance(value, str) or len(value.strip()) == 0 or "@" not in value:
+            raise ValueError("Email must be a valid address containing '@'.")
+        self._email = value.strip().lower()
+
+    # Extra attr --- Email Generator
+    def generate_email(self, domain="mycode.com"):
+        # joins both names and removes the space
+        clean_name = ".".join(self.name.lower().split())
+
+        duplicate_name = any(
+            u.name.lower() == self.name.lower() for u in User.all_users
+        )
+        if duplicate_name:
+            return f"{clean_name}{self.id}@{domain}"
+        else:
+            return f"{clean_name}@{domain}"
+
+    def get_projects(self):
+         return Project.get_by_user_id(self.id)
+
+    def __repr__(self):
+        return f"User(id={self.id}, name='{self.name}', email='{self.email}')"
