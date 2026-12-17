@@ -83,3 +83,6 @@ class Project:
             f"Project(id={self.id}, title='{self.title}', "
             f"due_date='{self.due_date}', tasks={len(self.get_tasks())})"
         )
+
+# object  → to_dict()   → dictionary → JSON file    (saving)
+# JSON file → dictionary → from_dict() → object     (loading)
