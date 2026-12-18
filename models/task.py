@@ -1,4 +1,6 @@
 class Task:
+    """A task with a title, status, project link, and optional assignee."""
+
     all_tasks = []
     _id_counter = 1
 
@@ -15,6 +17,7 @@ class Task:
 
     @property
     def title(self):
+        """Get the task's cleaned title."""
         return self._title
 
     @title.setter
@@ -29,11 +32,13 @@ class Task:
 
     @status.setter
     def status(self, value):
+        """Allow only Pending or Completed so status names stay consistent."""
         if value not in ("Pending", "Completed"):
             raise ValueError("Status must be 'Pending' or 'Completed'.")
         self._status = value
 
     def task_complete(self):
+        """Mark this task as Completed by updating its status property."""
         self.status = "Completed"
 
     def assign(self, user_name):
@@ -41,6 +46,7 @@ class Task:
 
     @classmethod
     def find_by_id(cls, task_id):
+        """Find a task with the given ID, or return None when it is absent."""
         for task in cls.all_tasks:
             if task.id == task_id:
                 return task
@@ -52,6 +58,7 @@ class Task:
 
  #into a dict, ready to be saved in the json file
     def to_dict(self):
+        """Convert this task into a dictionary that can be saved as JSON."""
         return {
             "id": self.id,
             "title": self.title,
@@ -62,7 +69,7 @@ class Task:
 
     @classmethod
     def from_dict(cls, data):
-        #recreation of a task object from saved values
+        """Recreate a task from saved JSON values and restore its original ID."""
         task = cls(data["title"], data["project_id"],
                    data["status"], data["assigned_to"])
 
@@ -81,6 +88,7 @@ class Task:
         return None
 
     def __repr__(self):
+        """Return a readable task summary for debugging and console output."""
         assigned = self.assigned_to if self.assigned_to else "Unassigned"
         return (
             f"Task(id={self.id}, title='{self.title}', "
@@ -89,4 +97,4 @@ class Task:
 
 #checks if task is comlete
 #you can acess project by its id 
-#there is also a label id 
+#there is also a label id

@@ -25,6 +25,7 @@ def save_data():
 
 # here we will use a box analogy
 def load_data():
+    """Load saved tracker data; do nothing for a missing file and fail clearly on bad JSON."""
     try:
         # read data first to see what is inside
         with open(DATA_FILE, "r") as file:

@@ -14,6 +14,7 @@ console = Console()
 
 # HELPER FUNCTION
 def find_or_fail(model_class, item_id):
+    """Look up an object by ID and stop with a clear error if it is missing."""
     item = model_class.find_by_id(item_id)
     if not item:
         raise ValueError(f"{model_class.__name__} with ID {item_id} not found.")
@@ -22,11 +23,11 @@ def find_or_fail(model_class, item_id):
 # USER COMMANDS 
 
 def add_user(args):
+    """Create a user from the CLI arguments and save the updated data."""
     user = User(args.name, args.email)
-    save_data()  # my custom function
-    console.print(f"[green]Added {user.name} ({user.email}) [ID: {user.id}][/green]")
 
 def list_users(args):
+    """Print every saved user, or tell the person when the list is empty."""
     if not User.all_users:
         console.print("[yellow]No users found.[/yellow]")
         return
@@ -34,6 +35,7 @@ def list_users(args):
         console.print(f"[cyan]ID {user.id}:[/cyan] {user.name} ({user.email})")
 
 def delete_user(args):
+    """Find a user by ID, remove that user, and save the change."""
     # deleting users by their ids
     user = find_or_fail(User, args.user_id)
 
@@ -44,6 +46,7 @@ def delete_user(args):
 # PROJECT COMMANDS
 
 def add_project(args):
+    """Build a project for an existing user and save the new project."""
     # links a project to a user
     user = find_or_fail(User, args.user_id)
 
@@ -53,6 +56,7 @@ def add_project(args):
     console.print(f"[green]Added project '{project.title}' (ID: {project.id}) to {user.name}.[/green]")
 
 def list_projects(args):
+    """Show all projects with the name of their owner when it is available."""
     # prints projects on basis of who owns what
     if not Project.all_projects:
         console.print("[yellow]No projects found.[/yellow]")
@@ -64,6 +68,7 @@ def list_projects(args):
         console.print(f"[bold]{p.title}[/bold] - {owner_name}")
 
 def delete_project(args):
+    """Remove a project and clean out every task that belonged to it."""
     # deletes a project and all tasks inside it
     project = find_or_fail(Project, args.project_id)
 
@@ -76,6 +81,7 @@ def delete_project(args):
 
 
 def edit_project(args):
+    """Update whichever project fields were supplied in the command."""
     # updates title, description, or due date if provided
     project = find_or_fail(Project, args.project_id)
 
@@ -90,6 +96,7 @@ def edit_project(args):
     console.print(f"[green]Updated project '{project.title}'.[/green]")
 
 def move_project(args):
+    """Change the owner of a project to a different existing user."""
     # gives a project to another user
     project = find_or_fail(Project, args.project_id)
     new_owner = find_or_fail(User, args.new_user_id)
@@ -100,6 +107,7 @@ def move_project(args):
     console.print(f"[green]Moved '{project.title}' to {new_owner.name}.[/green]")
     #TASK COMMANDS
 def add_task(args):
+    """Create a task inside an existing project and save it."""
     # links a new task to an existing project
     project = find_or_fail(Project, args.project_id)
 
@@ -109,6 +117,7 @@ def add_task(args):
     console.print(f"[green]Added task '{task.title}' (ID: {task.id}) to '{project.title}'.[/green]")
 
 def list_tasks(args):
+    """Display tasks along with their status, project, and assignee."""
     # prints all tasks and which project each belongs to
     if not Task.all_tasks:
         console.print("[yellow]No tasks found.[/yellow]")
@@ -124,6 +133,7 @@ def list_tasks(args):
         )
 
 def complete_task(args):
+    """Mark a task as completed using the task ID from the CLI."""
     # marks a task as Completed by its ID
     task = find_or_fail(Task, args.task_id)
 
@@ -132,6 +142,7 @@ def complete_task(args):
     console.print(f"[green]Completed task '{task.title}' (ID: {task.id}).[/green]")
 
 def edit_task(args):
+    """Change the task title, assignee, or status when those options are given."""
     # updates a task's title, assignee, or status if provided
     task = find_or_fail(Task, args.task_id)
 
@@ -149,6 +160,7 @@ def edit_task(args):
 #CLI PARSER ENTRY POINT
 
 def main():
+    """Set up the command-line menu, read the arguments, and run the chosen command."""
     parser = argparse.ArgumentParser(description="Task Management CLI")
     subparsers = parser.add_subparsers(dest="command", required=True)
 

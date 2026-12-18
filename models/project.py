@@ -1,6 +1,8 @@
 from models.task import Task
 
 class Project:
+    """A project that can hold tasks and belong to a particular user."""
+
     all_projects = []
     _id_counter = 1
 
@@ -17,19 +19,23 @@ class Project:
 
     @property
     def title(self):
+        """Get the project's cleaned title."""
         return self._title
 
     @title.setter
     def title(self, value):
+        """Accept only a useful, non-empty title and trim extra whitespace."""
         if not isinstance(value, str) or len(value.strip()) == 0:
             raise ValueError("Project title must be a non-empty string.")
         self._title = value.strip()
 
     def add_task(self, task):
+        """Attach a task object to this project when such a task list is used."""
         self.tasks.append(task)
 
     @classmethod
     def find_by_id(cls, project_id):
+        """Look for a project with the given ID and return it, or None."""
         for project in cls.all_projects:
             if project.id == project_id:
                 return project
@@ -44,14 +50,17 @@ class Project:
 
     @classmethod
     def get_by_user_id(cls, user_id):
+        """Return every project currently assigned to the given user ID."""
         return [project for project in cls.all_projects if project.user_id == user_id]
 
     def get_tasks(self):
+        """Find and return tasks that reference this project's ID."""
         return Task.get_by_project_id(self.id)
 
     
         #into a dict, ready to be saved in the json file
     def to_dict(self):
+        """Turn this project into a small dictionary for saving in JSON."""
         return {
             "id": self.id,
             "title": self.title,
@@ -61,6 +70,7 @@ class Project:
         }
     @classmethod
     def from_dict(cls, data):
+        """Restore a project from the values saved in the JSON file."""
         #pulls saved values from data
         title = data["title"]
         description = data["description"]
@@ -79,6 +89,7 @@ class Project:
 
 
     def __repr__(self):
+        """Show a short project summary that is easy to read in debugging output."""
         return (
             f"Project(id={self.id}, title='{self.title}', "
             f"due_date='{self.due_date}', tasks={len(self.get_tasks())})"

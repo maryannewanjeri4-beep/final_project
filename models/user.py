@@ -1,17 +1,22 @@
 from models.project import Project
 
 class Person:
+    """Anyone with a class or email"""
 
     def __init__(self, name):
+        """Sets name through valid setter"""
         self.name = name
 
     # Name Guard
     @property
+    
     def name(self):
+        """Get the person's cleaned, stored name."""
         return self._name
 
     @name.setter
     def name(self, name):
+        """Keep only a non-empty string and strip extra spaces from the name."""
         if not isinstance(name, str) or len(name.strip()) == 0:
             raise ValueError("Name must be a string")
         self._name = name.strip()
@@ -19,6 +24,7 @@ class Person:
     # Email Guard
     @property
     def email(self):
+        """Persons email"""
         return self._email
 
     @email.setter
@@ -29,6 +35,8 @@ class Person:
 
 
 class User(Person):
+    """A user of the system, extending the basic person with an email and project management."""
+
     # we need a class variable to list all users in order to get an output
     all_users = []
     _id_counter = 1
@@ -62,6 +70,7 @@ class User(Person):
             return f"{clean_name}@{domain}"
 
     def get_projects(self):
+        """Return all projects that belong to this user's ID."""
         return Project.get_by_user_id(self.id)
 
     # users to a dictionary
@@ -74,6 +83,7 @@ class User(Person):
 
     @classmethod
     def from_dict(cls, data):
+        """Rebuild a user object from values loaded from the saved data."""
         user = cls(data["name"], data["email"])
         user.id = data["id"]
         cls._id_counter = max(cls._id_counter, user.id + 1)
