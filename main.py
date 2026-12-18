@@ -25,6 +25,8 @@ def find_or_fail(model_class, item_id):
 def add_user(args):
     """Create a user from the CLI arguments and save the updated data."""
     user = User(args.name, args.email)
+    save_data()
+    console.print(f"[green]Added {user.name} ({user.email}) [ID: {user.id}][/green]")
 
 def list_users(args):
     """Print every saved user, or tell the person when the list is empty."""
@@ -234,6 +236,7 @@ def main():
         args.func(args)
     except ValueError as error:
         console.print(f"[red]Error: {error}[/red]")
+        console.print("[dim]Tip: run 'python main.py --help' to see the commands.[/dim]")
 
 
 if __name__ == "__main__":

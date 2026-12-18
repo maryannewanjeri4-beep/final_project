@@ -9,8 +9,21 @@
       "id": 2,
       "name": "Sam",
       "email": "sam@mycode.com"
+    },
+    {
+      "id": 3,
+      "name": "Maryanne Wanjeri",
+      "email": "maryanne.wanjeri@mycode.com"
     }
   ],
-  "projects": [],
+  "projects": [
+    {
+      "id": 2,
+      "title": "CLI Tool",
+      "description": "Lab project",
+      "due_date": "2027-01-15",
+      "user_id": 3
+    }
+  ],
   "tasks": []
 }
