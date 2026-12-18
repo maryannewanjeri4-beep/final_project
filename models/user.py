@@ -1,23 +1,9 @@
 from models.project import Project
 
-class User:
-    # we need a class variable to list all users in order to get an output
-    all_users = []
-    _id_counter = 1
+class Person:
 
-    def __init__(self, name, email=None):
+    def __init__(self, name):
         self.name = name
-        self.id = User._id_counter
-        self.projects = []
-        # Reference I got from Class Song
-
-        if email:
-            self.email = email
-        else:
-            self.email = self.generate_email()
-
-        User.all_users.append(self)
-        User._id_counter += 1
 
     # Name Guard
     @property
@@ -41,9 +27,30 @@ class User:
             raise ValueError("Email must be a valid address containing '@'.")
         self._email = value.strip().lower()
 
+
+class User(Person):
+    # we need a class variable to list all users in order to get an output
+    all_users = []
+    _id_counter = 1
+
+    def __init__(self, name, email=None):
+        super().__init__(name)
+
+        self.id = User._id_counter
+        self.projects = []
+        # Reference I got from Class Song
+
+        if email:
+            self.email = email
+        else:
+            self.email = self.generate_email()
+
+        User.all_users.append(self)
+        User._id_counter += 1
+
     # Extra attr --- Email Generator
     def generate_email(self, domain="mycode.com"):
-        # joins both names and removes the space
+        # joins all names and removes the spaces
         clean_name = ".".join(self.name.lower().split())
 
         duplicate_name = any(
@@ -55,9 +62,9 @@ class User:
             return f"{clean_name}@{domain}"
 
     def get_projects(self):
-         return Project.get_by_user_id(self.id)
+        return Project.get_by_user_id(self.id)
 
-    #users to a dictionary
+    # users to a dictionary
     def to_dict(self):
         return {
             "id": self.id,
@@ -79,7 +86,6 @@ class User:
             if user.id == user_id:
                 return user
         return None
-
 
     def __repr__(self):
         return f"User(id={self.id}, name='{self.name}', email='{self.email}')"
